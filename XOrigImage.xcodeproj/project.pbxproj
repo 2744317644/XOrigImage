@@ -1,0 +1,432 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4415FD0CDA9F4D30BB8AC822 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB3F01D24EC64F67AF29C644 /* Components.swift */; };
+		464585B2C5A74351902DE4DE /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2754808293B4FD7A3295157 /* ContentView.swift */; };
+		752BB84A8EB24DA3A7E92748 /* ImageDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5259F487CA1410B9020C4A5 /* ImageDownloader.swift */; };
+		8A32681AA55649C6A34188D1 /* MainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33DCB7E42076499BB750A091 /* MainViewModel.swift */; };
+		6CDC1620388B49F28A518171 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 832180E06009494683A3C035 /* Models.swift */; };
+		7AABB6757A3041669F821763 /* PhotoLibrarySaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8606D4BA8A0A42E888DF302C /* PhotoLibrarySaver.swift */; };
+		80C82BA8408C48F4920E2BB4 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70143AB2819A4EE0AFD954CA /* SettingsView.swift */; };
+		CC4ECC3CE3F14468A5B83561 /* TweetResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9B8A6FE0C864376B90A8485 /* TweetResolver.swift */; };
+		275F2FC16FF84B1698B49F61 /* TwimgURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = 586242BF210E4A1C904CC03B /* TwimgURL.swift */; };
+		A611C31F0F79457B8C865ADD /* VideoDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA02953B6047490BBC1E734B /* VideoDownloader.swift */; };
+		FF0FABB8135B412D80C5C3D1 /* XOrigImageApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69DCBED144D84FC2B433FE73 /* XOrigImageApp.swift */; };
+		60CF3DD6F75E46A6AB769619 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD81DE4501C140069302BC88 /* ShareViewController.swift */; };
+		2F11B8879A83469F82583AE7 /* XOrigShare.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = C8A41F19B3B743308E308AE6 /* XOrigShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7253C1111DA04309B2E9E357 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A4BC4EBC281D44B4B5A10E3C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1E29B52A0C7E4F8C9E62A75B;
+			remoteInfo = XOrigShare;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		BD2F7E75393E44DA996848AE /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				2F11B8879A83469F82583AE7 /* XOrigShare.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1B9EB2B4D7BC40A59A235431 /* XOrigImage.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = XOrigImage.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C8A41F19B3B743308E308AE6 /* XOrigShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = XOrigShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		CB3F01D24EC64F67AF29C644 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		F2754808293B4FD7A3295157 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B5259F487CA1410B9020C4A5 /* ImageDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageDownloader.swift; sourceTree = "<group>"; };
+		33DCB7E42076499BB750A091 /* MainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewModel.swift; sourceTree = "<group>"; };
+		832180E06009494683A3C035 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		8606D4BA8A0A42E888DF302C /* PhotoLibrarySaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibrarySaver.swift; sourceTree = "<group>"; };
+		70143AB2819A4EE0AFD954CA /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B9B8A6FE0C864376B90A8485 /* TweetResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TweetResolver.swift; sourceTree = "<group>"; };
+		586242BF210E4A1C904CC03B /* TwimgURL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TwimgURL.swift; sourceTree = "<group>"; };
+		AA02953B6047490BBC1E734B /* VideoDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoDownloader.swift; sourceTree = "<group>"; };
+		69DCBED144D84FC2B433FE73 /* XOrigImageApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XOrigImageApp.swift; sourceTree = "<group>"; };
+		52E274AAC47B462BAFF3A6AF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CD81DE4501C140069302BC88 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		E14A1209F3924655A81A5440 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		217EA16C9FA24512980924A1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67EAC222C7974619A12B33F7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6FD16E14DC354E18B94BAD55 = {
+			isa = PBXGroup;
+			children = (
+				9B958CAA371648C3A186DC18 /* XOrigImage */,
+				58D148FA210742A7925360CC /* ShareExtension */,
+				3D6D93F256FC4987A1AED5F8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9B958CAA371648C3A186DC18 /* XOrigImage */ = {
+			isa = PBXGroup;
+			children = (
+				CB3F01D24EC64F67AF29C644 /* Components.swift */,
+				F2754808293B4FD7A3295157 /* ContentView.swift */,
+				B5259F487CA1410B9020C4A5 /* ImageDownloader.swift */,
+				33DCB7E42076499BB750A091 /* MainViewModel.swift */,
+				832180E06009494683A3C035 /* Models.swift */,
+				8606D4BA8A0A42E888DF302C /* PhotoLibrarySaver.swift */,
+				70143AB2819A4EE0AFD954CA /* SettingsView.swift */,
+				B9B8A6FE0C864376B90A8485 /* TweetResolver.swift */,
+				586242BF210E4A1C904CC03B /* TwimgURL.swift */,
+				AA02953B6047490BBC1E734B /* VideoDownloader.swift */,
+				69DCBED144D84FC2B433FE73 /* XOrigImageApp.swift */,
+				52E274AAC47B462BAFF3A6AF /* Info.plist */,
+			);
+			path = XOrigImage;
+			sourceTree = "<group>";
+		};
+		58D148FA210742A7925360CC /* ShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				CD81DE4501C140069302BC88 /* ShareViewController.swift */,
+				E14A1209F3924655A81A5440 /* Info.plist */,
+			);
+			path = ShareExtension;
+			sourceTree = "<group>";
+		};
+		3D6D93F256FC4987A1AED5F8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1B9EB2B4D7BC40A59A235431 /* XOrigImage.app */,
+				C8A41F19B3B743308E308AE6 /* XOrigShare.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EEB7172083DA49BA9238BD1C /* XOrigImage */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B8EC6B18A93342EEB4A0B36A /* Build configuration list for PBXNativeTarget "XOrigImage" */;
+			buildPhases = (
+				8AF53CA31BCE4879A0937190 /* Sources */,
+				217EA16C9FA24512980924A1 /* Frameworks */,
+				A0EF14D8ABA048E8A6EDA9E2 /* Resources */,
+				BD2F7E75393E44DA996848AE /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EC0DBE0B03A44541ACFAA989 /* PBXTargetDependency */,
+			);
+			name = XOrigImage;
+			productName = XOrigImage;
+			productReference = 1B9EB2B4D7BC40A59A235431 /* XOrigImage.app */;
+			productType = "com.apple.product-type.application";
+		};
+		1E29B52A0C7E4F8C9E62A75B /* XOrigShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B010AF16234E4A11B77956C2 /* Build configuration list for PBXNativeTarget "XOrigShare" */;
+			buildPhases = (
+				4A50C654651B4AA9BC467880 /* Sources */,
+				67EAC222C7974619A12B33F7 /* Frameworks */,
+				A6BB9975D9B44396BFD88349 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = XOrigShare;
+			productName = XOrigShare;
+			productReference = C8A41F19B3B743308E308AE6 /* XOrigShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A4BC4EBC281D44B4B5A10E3C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					EEB7172083DA49BA9238BD1C = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					1E29B52A0C7E4F8C9E62A75B = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 2C937BF5305C4FB798487D23 /* Build configuration list for PBXProject "XOrigImage" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 6FD16E14DC354E18B94BAD55;
+			productRefGroup = 3D6D93F256FC4987A1AED5F8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EEB7172083DA49BA9238BD1C /* XOrigImage */,
+				1E29B52A0C7E4F8C9E62A75B /* XOrigShare */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A0EF14D8ABA048E8A6EDA9E2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A6BB9975D9B44396BFD88349 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8AF53CA31BCE4879A0937190 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4415FD0CDA9F4D30BB8AC822 /* Components.swift in Sources */,
+				464585B2C5A74351902DE4DE /* ContentView.swift in Sources */,
+				752BB84A8EB24DA3A7E92748 /* ImageDownloader.swift in Sources */,
+				8A32681AA55649C6A34188D1 /* MainViewModel.swift in Sources */,
+				6CDC1620388B49F28A518171 /* Models.swift in Sources */,
+				7AABB6757A3041669F821763 /* PhotoLibrarySaver.swift in Sources */,
+				80C82BA8408C48F4920E2BB4 /* SettingsView.swift in Sources */,
+				CC4ECC3CE3F14468A5B83561 /* TweetResolver.swift in Sources */,
+				275F2FC16FF84B1698B49F61 /* TwimgURL.swift in Sources */,
+				A611C31F0F79457B8C865ADD /* VideoDownloader.swift in Sources */,
+				FF0FABB8135B412D80C5C3D1 /* XOrigImageApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4A50C654651B4AA9BC467880 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				60CF3DD6F75E46A6AB769619 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		EC0DBE0B03A44541ACFAA989 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1E29B52A0C7E4F8C9E62A75B /* XOrigShare */;
+			targetProxy = 7253C1111DA04309B2E9E357 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		46C33061290E4162ACFDABEC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		3087C927A4EA441DA922D22D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		960130B1C7AB48A0903338B0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = XOrigImage/Info.plist;
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "需要向相册添加照片，以便保存下载的原始图片和视频。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.XOrigImage;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8FC46F8BF5304859AEB6BBB0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = XOrigImage/Info.plist;
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "需要向相册添加照片，以便保存下载的原始图片和视频。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.XOrigImage;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		35677F7AA0804DB48BFF1F4A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = XOrigShare;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.XOrigImage.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6DC26CF7AD7647EFBDE12AB2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = XOrigShare;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.XOrigImage.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2C937BF5305C4FB798487D23 /* Build configuration list for PBXProject "XOrigImage" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				46C33061290E4162ACFDABEC /* Debug */,
+				3087C927A4EA441DA922D22D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B8EC6B18A93342EEB4A0B36A /* Build configuration list for PBXNativeTarget "XOrigImage" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				960130B1C7AB48A0903338B0 /* Debug */,
+				8FC46F8BF5304859AEB6BBB0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B010AF16234E4A11B77956C2 /* Build configuration list for PBXNativeTarget "XOrigShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				35677F7AA0804DB48BFF1F4A /* Debug */,
+				6DC26CF7AD7647EFBDE12AB2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = A4BC4EBC281D44B4B5A10E3C /* Project object */;
+}
