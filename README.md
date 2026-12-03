@@ -4,6 +4,8 @@
 
 不需要登录 X、不需要 API Key、不需要开发者账号；**不依赖任何第三方库**。
 
+> **这是一个完整、可直接使用的项目包**：含 Xcode 工程（主 App + 分享扩展两个 target）、全部 Swift 源码、GitHub Actions workflow、本地一键构建脚本、两个 Info.plist 与 shared scheme，以及已经初始化好的 `git` 仓库（`main` 分支，一条初始提交）。解压即可打开、构建或推送，不需要再补任何文件。
+
 ---
 
 ## 一、它能做什么
@@ -74,6 +76,8 @@ request.addResource(with: .video, fileURL: fileURL, options: options)
 
 ## 三、跑起来
 
+### 方式 A：Xcode 图形界面
+
 1. 用 **Xcode 16+** 打开 `XOrigImage.xcodeproj`。
 2. 两个 target 都要改 Bundle ID 并选同一个 Team：
    - `XOrigImage`：`com.example.XOrigImage`
@@ -82,6 +86,24 @@ request.addResource(with: .video, fileURL: fileURL, options: options)
 4. 首次保存时允许「添加照片」权限。
 
 系统框架：`SwiftUI`、`Foundation`、`Photos`、`ImageIO`、`UniformTypeIdentifiers`、`UIKit`。
+
+### 方式 B：命令行一键构建（推荐先跑这个）
+
+在项目根目录执行：
+
+```bash
+./scripts/build.sh             # iOS Simulator 免签名构建，最快验证能否编译
+./scripts/build.sh --device    # 真机构建（需先改 Bundle ID 并选 Team）
+./scripts/build.sh --open      # 直接用 Xcode 打开工程
+```
+
+脚本会先跑 `validate_project.py`，再执行与 GitHub Actions **完全相同**的 `xcodebuild … CODE_SIGNING_ALLOWED=NO clean build`；日志写到 `build/build.log`，产物在 `build/Build/Products/Debug-iphonesimulator/XOrigImage.app`。免签名的模拟器构建**不需要改 Bundle ID，也不需要开发者账号**。
+
+只想验证工程结构（不需要 macOS）：
+
+```bash
+python3 scripts/validate_project.py
+```
 
 ---
 
@@ -108,7 +130,9 @@ request.addResource(with: .video, fileURL: fileURL, options: options)
 ```
 XOrigImage/
 ├── .github/workflows/ios-build.yml       GitHub Actions：macOS runner 上的 xcodebuild
-├── scripts/validate_project.py           工程预检（pbxproj / plist / scheme 一致性）
+├── scripts/
+│   ├── build.sh                          本地一键构建（macOS）
+│   └── validate_project.py               工程预检（pbxproj / plist / scheme 一致性）
 ├── XOrigImage.xcodeproj/
 │   ├── project.pbxproj                   两个 target + Embed App Extensions + shared scheme
 │   └── xcshareddata/xcschemes/XOrigImage.xcscheme
@@ -154,7 +178,7 @@ xorig://save?url=<URL 编码后的推文链接>
 - **第二步**：`xcodebuild -scheme XOrigImage -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO clean build`，同时构建主 App 和分享扩展
 - **失败时**：上传 `build.log` 与 `.xcactivitylog` 作为 artifact
 
-本地仓库已 `git init` 并提交了初始版本，分支为 `main`。**推送后就会自动跑第一次构建**。
+**包内已包含 `.git`**（`main` 分支、一条初始提交、20+ 文件），解压后可直接推送，推送即触发第一次构建：
 
 ```bash
 cd XOrigImage
@@ -171,7 +195,9 @@ git remote add origin https://github.com/<你的用户名>/XOrigImage.git
 git push -u origin main
 ```
 
-> **关于本次「尝试构建」的实际情况**：生成这个项目的沙箱是 Linux，既没有 Xcode / UIKit，GitHub CLI 也**未登录**，且 `github.com` 直连不通（只有 `api.github.com` 可达）。因此**无法在这里把仓库推上去并真正跑一次 macOS 构建**。已经做到的是：把仓库、workflow、shared scheme 和无签名构建参数全部准备就绪，并在本地做了能做的最大程度验证（见下节）。推上去后若 `xcodebuild` 报错，把 `build.log` 发回来即可针对性修。
+> 想完全从零开始的话，删掉 `.git` 目录再 `git init -b main` 即可，工程本身不依赖 git 历史。
+
+> **关于此前「尝试构建」的实际情况**：生成这个项目的沙箱是 Linux，既没有 Xcode / UIKit，GitHub CLI 也**未登录**，且 `github.com` 直连不通（只有 `api.github.com` 可达）。因此**没能把仓库推上去并真正跑一次 macOS 构建**。已经做到的是：把仓库、workflow、shared scheme 和无签名构建参数全部准备就绪，并在本地做了能做的最大程度验证（见下节）。推上去后若 `xcodebuild` 报错，把 `build.log` 发回来即可针对性修。
 
 ---
 
@@ -187,15 +213,16 @@ git push -u origin main
 | `api.fxtwitter.com/NASA/status/…/photo/1?s=20` | 404（必须先抽 ID） |
 | `cdn.syndication.twimg.com`、`pbs.twimg.com`、`video.twimg.com` | 沙箱网络到 `*.twimg.com` 不通，真机可用；备用通道按 best-effort 处理 |
 
-**代码验证（2026-12-03）**
+**代码验证（2026-12-03 / 12-04）**
 
 - 下载了官方 **Swift 6.0.3** 工具链，对全部 12 个 `.swift` 文件跑 `swiftc -parse`：**全部通过**（语法层面）。
-- `scripts/validate_project.py`：pbxproj UUID 引用、两个 target、Embed 阶段、dependency、plist、shared scheme 一致性校验通过。
-- 两个 `Info.plist` 用 `plistlib` 解析通过，`xcscheme` 用 XML 解析通过。
+- `scripts/validate_project.py`：pbxproj UUID 引用、两个 target、Embed 阶段、dependency、plist、shared scheme 一致性校验，**10 项全绿**。
+- 两个 `Info.plist` 用 `plistlib` 解析通过，`xcscheme` 用 XML 解析通过，workflow YAML 解析通过。
+- `scripts/build.sh` 通过 `bash -n` 语法检查；**打包后重新解压复验**：预检通过、`git log` 可读、脚本可执行权限保留。
 
-> 受限于 Linux 缺少 iOS SDK，**完整的类型检查 / 编译 / 链接只能由 macOS 上的 `xcodebuild` 完成**，也就是 GitHub Actions 那一步。语法和工程结构已先验过一遍。
+> 受限于 Linux 缺少 iOS SDK，**完整的类型检查 / 编译 / 链接只能由 macOS 上的 `xcodebuild` 完成**，也就是 `scripts/build.sh` 或 GitHub Actions 那一步。语法和工程结构已先验过一遍。
 
-> 视频部分：FxTwitter / syndication 的视频字段名依据公开文档与多来源交叉验证实现，并做了多字段名兜底；沙箱里没能拿到一条真实的公开视频推文做端到端下载实测。若你的账号能访问 `video.twimg.com`，在真机上跑一次即可确认。
+> 视频部分：FxTwitter / syndication 的视频字段名依据公开文档与多来源交叉验证实现，并做了多字段名兜底；沙箱里没能拿到一条真实的公开视频推文做端到端下载实测。若你的网络能访问 `video.twimg.com`，在真机上跑一次即可确认。
 
 ---
 
