@@ -48,7 +48,6 @@ struct ContentView: View {
                     } label: {
                         Image(systemName: "gearshape")
                     }
-                    .adaptiveGlassButton()
                 }
             }
             .sheet(isPresented: $showingSettings) {
