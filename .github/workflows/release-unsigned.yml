@@ -1,0 +1,90 @@
+name: Unsigned Release Package
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: unsigned-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Build unsigned Release package
+    runs-on: macos-15
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate project structure
+        run: python3 scripts/validate_project.py
+
+      - name: Build unsigned Release (iOS Simulator)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project XOrigImage.xcodeproj \
+            -scheme XOrigImage \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/sim \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            clean build | tee sim-build.log
+
+      - name: Package simulator .app
+        run: |
+          APP=$(find build/sim -path '*/Release-iphonesimulator/XOrigImage.app' -type d | head -1)
+          test -n "$APP" || { echo "Simulator .app not found"; exit 1; }
+          ditto -c -k --sequesterRsrc --keepParent "$APP" XOrigImage-unsigned-simulator.app.zip
+
+      - name: Build unsigned Release (iOS Device)
+        id: device_build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project XOrigImage.xcodeproj \
+            -scheme XOrigImage \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/ios \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            clean build | tee ios-build.log
+
+      - name: Package unsigned IPA
+        if: steps.device_build.outcome == 'success'
+        run: |
+          APP=$(find build/ios -path '*/Release-iphoneos/XOrigImage.app' -type d | head -1)
+          test -n "$APP" || { echo "Device .app not found"; exit 1; }
+          rm -rf Payload
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -q -r XOrigImage-unsigned.ipa Payload
+
+      - name: Upload release packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: XOrigImage-unsigned-release
+          path: |
+            XOrigImage-unsigned-simulator.app.zip
+            XOrigImage-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-release-logs
+          path: |
+            sim-build.log
+            ios-build.log
+            build/sim/Logs/Build/*.xcactivitylog
+            build/ios/Logs/Build/*.xcactivitylog
+          if-no-files-found: ignore
