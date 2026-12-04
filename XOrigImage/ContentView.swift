@@ -9,7 +9,7 @@ struct ContentView: View {
     @AppStorage("xorig.includeVideos") private var includeVideos = true
     @Environment(\.scenePhase) private var scenePhase
     @State private var showingSettings = false
-    @FocusState private var inputFocused: Bool
+    @State private var inputFocused: Bool = false
 
     private var policy: FormatPolicy { FormatPolicy(rawValue: policyRaw) ?? .auto }
 
@@ -92,22 +92,11 @@ struct ContentView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("推文链接 / 图片直链").font(.headline)
             ZStack(alignment: .topLeading) {
-                TextEditor(text: $vm.input)
+                AccessoryTextEditor(text: $vm.input, focused: $inputFocused)
                     .frame(minHeight: 78)
                     .padding(8)
                     .background(Color.secondary.opacity(0.07))
                     .clipShape(RoundedRectangle(cornerRadius: 10))
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                    .focused($inputFocused)
-                    .toolbar {
-                        ToolbarItem(placement: .keyboard) {
-                            Button("完成") { inputFocused = false }
-                                .buttonStyle(.plain)
-                                .foregroundStyle(.blue)
-                                .frame(maxWidth: .infinity, alignment: .trailing)
-                        }
-                    }
             }
 
             HStack(spacing: 9) {
