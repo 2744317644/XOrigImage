@@ -22,7 +22,9 @@ enum TweetResolver {
             return text
         }
 
-        let pattern = #"/statuses?/(\d{10,25})"#
+        // 注意：/status(es)?/ 里的 es 整体可选；写成 /statuses?/ 会把 e 变成必选，
+        // 导致正常的 /status/数字 链接匹配不到。
+        let pattern = #"/status(?:es)?/(\d{10,25})"#
         guard let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else {
             return nil
         }
