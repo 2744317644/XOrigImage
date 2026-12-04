@@ -64,12 +64,11 @@ struct MediaCard: View {
                 .font(.caption)
                 .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(AdaptiveGlassButtonStyle())
             .disabled(item.phase.isDone || isBusy)
         }
         .padding(9)
-        .background(.regularMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .glassCard(cornerRadius: 14)
     }
 
     private var buttonTitle: String {
@@ -162,8 +161,8 @@ struct BannerView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(12)
-        .background((isError ? Color.red : Color.blue).opacity(0.1))
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .glassCard(cornerRadius: 10)
+        .tint(isError ? .red : .blue)
     }
 }
 
@@ -206,8 +205,73 @@ struct HelpSection: View {
                 .foregroundStyle(.secondary)
         }
         .padding(16)
-        .background(.regularMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .glassCard(cornerRadius: 14)
+    }
+}
+
+// MARK: - Liquid Glass 适配（iOS 26+ 原生材质，旧系统保留 material 兜底）
+
+struct GlassCardModifier: ViewModifier {
+    let cornerRadius: CGFloat
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26.0, *) {
+            content.glassEffect(.regular, in: .rect(cornerRadius: cornerRadius))
+        } else {
+            content.background(.regularMaterial,
+                               in: RoundedRectangle(cornerRadius: cornerRadius))
+        }
+    }
+}
+
+extension View {
+    func glassCard(cornerRadius: CGFloat = 12) -> some View {
+        modifier(GlassCardModifier(cornerRadius: cornerRadius))
+    }
+}
+
+/// 按钮在 iOS 26+ 用系统玻璃样式，旧系统用带边框样式。
+struct AdaptiveGlassButtonStyle: PrimitiveButtonStyle {
+    var prominent = false
+
+    @ViewBuilder
+    func makeBody(configuration: Configuration) -> some View {
+        if #available(iOS 26.0, *) {
+            if prominent {
+                Button(action: configuration.trigger) { configuration.label }
+                    .buttonStyle(.glassProminent)
+            } else {
+                Button(action: configuration.trigger) { configuration.label }
+                    .buttonStyle(.glass)
+            }
+        } else {
+            if prominent {
+                Button(action: configuration.trigger) { configuration.label }
+                    .buttonStyle(.borderedProminent)
+            } else {
+                Button(action: configuration.trigger) { configuration.label }
+                    .buttonStyle(.bordered)
+            }
+        }
+    }
+}
+
+/// 把多个玻璃元素放进同一个容器，让它们正确融合、形变。
+struct AdaptiveGlassContainer<Content: View>: View {
+    let spacing: CGFloat
+    let content: Content
+
+    init(spacing: CGFloat = 12, @ViewBuilder content: () -> Content) {
+        self.spacing = spacing
+        self.content = content()
+    }
+
+    var body: some View {
+        if #available(iOS 26.0, *) {
+            GlassEffectContainer(spacing: spacing) { content }
+        } else {
+            content
+        }
     }
 }
 

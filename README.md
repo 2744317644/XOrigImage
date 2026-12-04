@@ -78,7 +78,7 @@ request.addResource(with: .video, fileURL: fileURL, options: options)
 
 ### 方式 A：Xcode 图形界面
 
-1. 用 **Xcode 16+** 打开 `XOrigImage.xcodeproj`。
+1. 用 **Xcode 27** 打开 `XOrigImage.xcodeproj`（Liquid Glass 需要 Xcode 26+ / iOS 26+；旧系统会自动回退到 material 样式）。
 2. 两个 target 都要改 Bundle ID 并选同一个 Team：
    - `XOrigImage`：`com.example.XOrigImage`
    - `XOrigShare`：`com.example.XOrigImage.ShareExtension`
@@ -173,7 +173,7 @@ xorig://save?url=<URL 编码后的推文链接>
 仓库里已经放好 `.github/workflows/ios-build.yml`：
 
 - **触发**：push / PR 到 `main`，或手动 `workflow_dispatch`
-- **Runner**：`macos-15`（自带 Xcode 16.x 与 iOS Simulator SDK）
+- **Runner**：`xcode-27`（macOS 27 / Xcode 27，仅 Apple Silicon）
 - **第一步**：`python3 scripts/validate_project.py`（不依赖 Xcode，先验证工程结构）
 - **第二步**：`xcodebuild -scheme XOrigImage -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO clean build`，同时构建主 App 和分享扩展
 - **失败时**：上传 `build.log` 与 `.xcactivitylog` 作为 artifact

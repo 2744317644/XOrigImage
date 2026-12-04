@@ -20,6 +20,7 @@
 		FF0FABB8135B412D80C5C3D1 /* XOrigImageApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69DCBED144D84FC2B433FE73 /* XOrigImageApp.swift */; };
 		60CF3DD6F75E46A6AB769619 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD81DE4501C140069302BC88 /* ShareViewController.swift */; };
 		2F11B8879A83469F82583AE7 /* XOrigShare.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = C8A41F19B3B743308E308AE6 /* XOrigShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3032AFB0BCE2402786E252BF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DD5C59685B94407FAACD488B /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -63,6 +64,7 @@
 		52E274AAC47B462BAFF3A6AF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		CD81DE4501C140069302BC88 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		E14A1209F3924655A81A5440 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		DD5C59685B94407FAACD488B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -107,6 +109,7 @@
 				AA02953B6047490BBC1E734B /* VideoDownloader.swift */,
 				69DCBED144D84FC2B433FE73 /* XOrigImageApp.swift */,
 				52E274AAC47B462BAFF3A6AF /* Info.plist */,
+				DD5C59685B94407FAACD488B /* Assets.xcassets */,
 			);
 			path = XOrigImage;
 			sourceTree = "<group>";
@@ -211,6 +214,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3032AFB0BCE2402786E252BF /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -308,6 +312,7 @@
 		960130B1C7AB48A0903338B0 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -332,6 +337,7 @@
 		8FC46F8BF5304859AEB6BBB0 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;

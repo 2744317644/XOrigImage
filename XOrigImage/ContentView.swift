@@ -48,6 +48,7 @@ struct ContentView: View {
                     } label: {
                         Image(systemName: "gearshape")
                     }
+                    .buttonStyle(AdaptiveGlassButtonStyle())
                 }
             }
             .sheet(isPresented: $showingSettings) {
@@ -113,7 +114,7 @@ struct ContentView: View {
                 } label: {
                     Label("粘贴", systemImage: "doc.on.clipboard")
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(AdaptiveGlassButtonStyle())
 
                 if !vm.input.isEmpty {
                     Button {
@@ -121,7 +122,7 @@ struct ContentView: View {
                     } label: {
                         Label("清空", systemImage: "xmark")
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(AdaptiveGlassButtonStyle())
                 }
 
                 Spacer()
@@ -135,7 +136,7 @@ struct ContentView: View {
                         Text("解析").bold()
                     }
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(AdaptiveGlassButtonStyle(prominent: true))
                 .disabled(vm.isResolving || vm.input.isEmpty)
             }
         }
@@ -156,10 +157,10 @@ struct ContentView: View {
             }
             .font(.subheadline)
             .padding(12)
-            .background(Color.blue.opacity(0.1))
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .glassCard(cornerRadius: 10)
         }
         .buttonStyle(.plain)
+        .tint(.blue)
     }
 
     // MARK: - 结果区
@@ -187,8 +188,7 @@ struct ContentView: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.regularMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .glassCard(cornerRadius: 12)
     }
 
     private var mediaGrid: some View {
@@ -202,31 +202,33 @@ struct ContentView: View {
     }
 
     private var actionBar: some View {
-        VStack(spacing: 10) {
-            Button {
-                Task { await vm.saveAll() }
-            } label: {
-                HStack(spacing: 8) {
-                    if vm.isSavingAll { ProgressView().tint(.white) }
-                    Text(vm.isSavingAll
-                         ? "正在保存 \(vm.doneCount)/\(vm.items.count)…"
-                         : "全部保存 (\(vm.items.count))")
-                        .bold()
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 5)
-            }
-            .buttonStyle(.borderedProminent)
-            .disabled(vm.isSavingAll || vm.doneCount == vm.items.count)
-
-            Button {
-                Task { await vm.prepareShare() }
-            } label: {
-                Label("导出为文件 / 分享原始文件", systemImage: "square.and.arrow.up")
-                    .font(.subheadline)
+        AdaptiveGlassContainer(spacing: 10) {
+            VStack(spacing: 10) {
+                Button {
+                    Task { await vm.saveAll() }
+                } label: {
+                    HStack(spacing: 8) {
+                        if vm.isSavingAll { ProgressView().tint(.white) }
+                        Text(vm.isSavingAll
+                             ? "正在保存 \(vm.doneCount)/\(vm.items.count)…"
+                             : "全部保存 (\(vm.items.count))")
+                            .bold()
+                    }
                     .frame(maxWidth: .infinity)
+                    .padding(.vertical, 5)
+                }
+                .buttonStyle(AdaptiveGlassButtonStyle(prominent: true))
+                .disabled(vm.isSavingAll || vm.doneCount == vm.items.count)
+
+                Button {
+                    Task { await vm.prepareShare() }
+                } label: {
+                    Label("导出为文件 / 分享原始文件", systemImage: "square.and.arrow.up")
+                        .font(.subheadline)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(AdaptiveGlassButtonStyle())
             }
-            .buttonStyle(.bordered)
         }
     }
 }

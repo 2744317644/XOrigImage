@@ -61,6 +61,10 @@ def main():
         except Exception as exc:
             check(False, "%s 解析失败：%s" % (os.path.relpath(path, ROOT), exc))
 
+    check(os.path.exists(os.path.join(ROOT, "XOrigImage", "Assets.xcassets",
+                                      "AppIcon.appiconset", "AppIcon-1024.png")),
+          "AppIcon 1024x1024 资源存在")
+
     try:
         tree = ET.parse(SCHEME)
         refs = [node.get("BlueprintIdentifier") for node in tree.iter("BuildableReference")]
