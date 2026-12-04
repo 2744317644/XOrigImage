@@ -199,6 +199,20 @@ git push -u origin main
 
 > **构建验证**：仓库已推送到 `https://github.com/2744317644/XOrigImage`，GitHub Actions（`iOS Build`）在 `macos-15-arm64` / Xcode 16.4 上跑通了 `xcodebuild`，主 App 与分享扩展均构建成功（`** BUILD SUCCEEDED **`）。首次构建发现两条 Swift 6 并发警告（下载器进度闭包捕获可变变量），已修复。
 
+### 未签名 Release 包
+
+`.github/workflows/release-unsigned.yml` 支持手动触发或打 `v*` tag，用 Release 配置做免签名构建，产出两个 artifact：
+
+- `XOrigImage-unsigned.ipa`：`Payload/XOrigImage.app`，内含 `PlugIns/XOrigShare.appex`（分享扩展）
+- `XOrigImage-unsigned-simulator.app.zip`：模拟器版 `.app`
+
+```bash
+gh workflow run release-unsigned.yml
+gh run download <run-id>
+```
+
+IPA **未签名**，不能直接安装到真机；如需真机使用，需先改 Bundle ID 并用自己的证书重签名。
+
 ---
 
 ## 八、验证记录
