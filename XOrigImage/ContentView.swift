@@ -9,7 +9,7 @@ struct ContentView: View {
     @AppStorage("xorig.includeVideos") private var includeVideos = true
     @Environment(\.scenePhase) private var scenePhase
     @State private var showingSettings = false
-    @State private var inputFocused: Bool = false
+    @FocusState private var inputFocused: Bool
 
     private var policy: FormatPolicy { FormatPolicy(rawValue: policyRaw) ?? .auto }
 
@@ -71,7 +71,11 @@ struct ContentView: View {
                 vm.includeVideos = includeVideos
             }
             .onChange(of: scenePhase) { _, phase in
-                if phase == .active, autoClipboard { vm.checkClipboard() }
+                if phase == .active {
+                    if autoClipboard { vm.checkClipboard() }
+                } else {
+                    inputFocused = false
+                }
             }
             // 分享扩展 / 快捷指令入口：xorig://save?url=<编码后的链接>
             .onOpenURL { url in
@@ -92,11 +96,20 @@ struct ContentView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("推文链接 / 图片直链").font(.headline)
             ZStack(alignment: .topLeading) {
-                AccessoryTextEditor(text: $vm.input, focused: $inputFocused)
+                TextEditor(text: $vm.input)
                     .frame(minHeight: 78)
                     .padding(8)
                     .background(Color.secondary.opacity(0.07))
                     .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+                    .focused($inputFocused)
+                    .toolbar {
+                        ToolbarItemGroup(placement: .keyboard) {
+                            Spacer()
+                            Button("完成") { inputFocused = false }
+                        }
+                    }
             }
 
             HStack(spacing: 9) {
