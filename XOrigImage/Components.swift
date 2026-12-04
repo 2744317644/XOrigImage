@@ -1,58 +1,6 @@
 import SwiftUI
 import UIKit
 
-// MARK: - 输入框（原生键盘工具栏，完成按钮靠右上角）
-
-struct AccessoryTextEditor: UIViewRepresentable {
-    @Binding var text: String
-    @Binding var focused: Bool
-
-    func makeCoordinator() -> Coordinator { Coordinator(self) }
-
-    func makeUIView(context: Context) -> UITextView {
-        let tv = UITextView()
-        tv.delegate = context.coordinator
-        tv.font = UIFont.preferredFont(forTextStyle: .body)
-        tv.adjustsFontForContentSizeCategory = true
-        tv.backgroundColor = .clear
-        tv.textColor = .label
-        tv.textContainerInset = .zero
-        tv.textContainer.lineFragmentPadding = 0
-        tv.autocorrectionType = .no
-        tv.autocapitalizationType = .none
-        tv.text = text
-
-        let toolbar = UIToolbar(frame: CGRect(x: 0, y: 0, width: UIScreen.main.bounds.width, height: 44))
-        toolbar.autoresizingMask = [.flexibleWidth]
-        let space = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
-        let done = UIBarButtonItem(title: "完成", style: .plain, target: context.coordinator,
-                                   action: #selector(Coordinator.doneTapped))
-        done.tintColor = .systemBlue
-        toolbar.items = [space, done]
-        toolbar.sizeToFit()
-        tv.inputAccessoryView = toolbar
-        return tv
-    }
-
-    func updateUIView(_ tv: UITextView, context: Context) {
-        if tv.text != text { tv.text = text }
-        if focused != tv.isFirstResponder {
-            if focused { tv.becomeFirstResponder() } else { tv.resignFirstResponder() }
-        }
-    }
-
-    final class Coordinator: NSObject, UITextViewDelegate {
-        var parent: AccessoryTextEditor
-        init(_ parent: AccessoryTextEditor) { self.parent = parent }
-
-        func textViewDidChange(_ tv: UITextView) { parent.text = tv.text }
-        func textViewDidBeginEditing(_ tv: UITextView) { parent.focused = true }
-        func textViewDidEndEditing(_ tv: UITextView) { parent.focused = false }
-
-        @objc func doneTapped() { parent.focused = false }
-    }
-}
-
 // MARK: - 媒体卡片（图片 / 视频 / GIF 共用）
 
 struct MediaCard: View {
