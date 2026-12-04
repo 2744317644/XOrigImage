@@ -48,7 +48,7 @@ struct ContentView: View {
                     } label: {
                         Image(systemName: "gearshape")
                     }
-                    .buttonStyle(AdaptiveGlassButtonStyle())
+                    .adaptiveGlassButton()
                 }
             }
             .sheet(isPresented: $showingSettings) {
@@ -114,7 +114,7 @@ struct ContentView: View {
                 } label: {
                     Label("粘贴", systemImage: "doc.on.clipboard")
                 }
-                .buttonStyle(AdaptiveGlassButtonStyle())
+                .adaptiveGlassButton()
 
                 if !vm.input.isEmpty {
                     Button {
@@ -122,7 +122,7 @@ struct ContentView: View {
                     } label: {
                         Label("清空", systemImage: "xmark")
                     }
-                    .buttonStyle(AdaptiveGlassButtonStyle())
+                    .adaptiveGlassButton()
                 }
 
                 Spacer()
@@ -136,7 +136,7 @@ struct ContentView: View {
                         Text("解析").bold()
                     }
                 }
-                .buttonStyle(AdaptiveGlassButtonStyle(prominent: true))
+                .adaptiveGlassButton(prominent: true)
                 .disabled(vm.isResolving || vm.input.isEmpty)
             }
         }
@@ -217,7 +217,7 @@ struct ContentView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 5)
                 }
-                .buttonStyle(AdaptiveGlassButtonStyle(prominent: true))
+                .adaptiveGlassButton(prominent: true)
                 .disabled(vm.isSavingAll || vm.doneCount == vm.items.count)
 
                 Button {
@@ -227,7 +227,7 @@ struct ContentView: View {
                         .font(.subheadline)
                         .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(AdaptiveGlassButtonStyle())
+                .adaptiveGlassButton()
             }
         }
     }

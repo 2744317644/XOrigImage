@@ -54,7 +54,7 @@ struct SettingsView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("完成") { dismiss() }
-                        .buttonStyle(AdaptiveGlassButtonStyle())
+                        .adaptiveGlassButton()
                 }
             }
         }

@@ -64,7 +64,7 @@ struct MediaCard: View {
                 .font(.caption)
                 .frame(maxWidth: .infinity)
             }
-            .buttonStyle(AdaptiveGlassButtonStyle())
+            .adaptiveGlassButton()
             .disabled(item.phase.isDone || isBusy)
         }
         .padding(9)
@@ -230,29 +230,30 @@ extension View {
     }
 }
 
-/// 按钮在 iOS 26+ 用系统玻璃样式，旧系统用带边框样式。
-struct AdaptiveGlassButtonStyle: PrimitiveButtonStyle {
+/// 直接给现有 Button 设置样式，不重建 Button（重建会造成双层玻璃重影）。
+struct AdaptiveGlassButtonModifier: ViewModifier {
     var prominent = false
 
-    @ViewBuilder
-    func makeBody(configuration: Configuration) -> some View {
+    func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {
             if prominent {
-                Button(action: configuration.trigger) { configuration.label }
-                    .buttonStyle(.glassProminent)
+                content.buttonStyle(.glassProminent)
             } else {
-                Button(action: configuration.trigger) { configuration.label }
-                    .buttonStyle(.glass)
+                content.buttonStyle(.glass)
             }
         } else {
             if prominent {
-                Button(action: configuration.trigger) { configuration.label }
-                    .buttonStyle(.borderedProminent)
+                content.buttonStyle(.borderedProminent)
             } else {
-                Button(action: configuration.trigger) { configuration.label }
-                    .buttonStyle(.bordered)
+                content.buttonStyle(.bordered)
             }
         }
+    }
+}
+
+extension View {
+    func adaptiveGlassButton(prominent: Bool = false) -> some View {
+        modifier(AdaptiveGlassButtonModifier(prominent: prominent))
     }
 }
 
