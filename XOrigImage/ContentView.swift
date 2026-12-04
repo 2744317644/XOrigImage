@@ -102,20 +102,12 @@ struct ContentView: View {
                     .focused($inputFocused)
                     .toolbar {
                         ToolbarItem(placement: .keyboard) {
-                            HStack {
-                                Spacer()
-                                Button("完成") { inputFocused = false }
-                            }
+                            Button("完成") { inputFocused = false }
+                                .buttonStyle(.plain)
+                                .foregroundStyle(.blue)
+                                .frame(maxWidth: .infinity, alignment: .trailing)
                         }
                     }
-                if vm.input.isEmpty {
-                    Text("https://x.com/user/status/1234567890…")
-                        .font(.footnote)
-                        .foregroundStyle(.tertiary)
-                        .padding(.horizontal, 13)
-                        .padding(.vertical, 16)
-                        .allowsHitTesting(false)
-                }
             }
 
             HStack(spacing: 9) {
