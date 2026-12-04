@@ -33,7 +33,8 @@ enum ImageDownloader {
                 for try await byte in bytes {
                     data.append(byte)
                     if expected > 0, data.count % 65_536 == 0 {
-                        await MainActor.run { onProgress(min(0.99, Double(data.count) / Double(expected))) }
+                        let progress = min(0.99, Double(data.count) / Double(expected))
+                        await MainActor.run { onProgress(progress) }
                     }
                 }
 

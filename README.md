@@ -197,7 +197,7 @@ git push -u origin main
 
 > 想完全从零开始的话，删掉 `.git` 目录再 `git init -b main` 即可，工程本身不依赖 git 历史。
 
-> **关于此前「尝试构建」的实际情况**：生成这个项目的沙箱是 Linux，既没有 Xcode / UIKit，GitHub CLI 也**未登录**，且 `github.com` 直连不通（只有 `api.github.com` 可达）。因此**没能把仓库推上去并真正跑一次 macOS 构建**。已经做到的是：把仓库、workflow、shared scheme 和无签名构建参数全部准备就绪，并在本地做了能做的最大程度验证（见下节）。推上去后若 `xcodebuild` 报错，把 `build.log` 发回来即可针对性修。
+> **构建验证**：仓库已推送到 `https://github.com/2744317644/XOrigImage`，GitHub Actions（`iOS Build`）在 `macos-15-arm64` / Xcode 16.4 上跑通了 `xcodebuild`，主 App 与分享扩展均构建成功（`** BUILD SUCCEEDED **`）。首次构建发现两条 Swift 6 并发警告（下载器进度闭包捕获可变变量），已修复。
 
 ---
 

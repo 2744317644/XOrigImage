@@ -39,7 +39,8 @@ enum VideoDownloader {
             data.append(byte)
             count += 1
             if expected > 0, count % 262_144 == 0 {
-                await MainActor.run { onProgress(min(0.99, Double(count) / Double(expected))) }
+                let progress = min(0.99, Double(count) / Double(expected))
+                await MainActor.run { onProgress(progress) }
             }
         }
         // 太短基本可以断定是错误页 / 占位内容
