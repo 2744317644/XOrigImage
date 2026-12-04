@@ -9,6 +9,7 @@ struct ContentView: View {
     @AppStorage("xorig.includeVideos") private var includeVideos = true
     @Environment(\.scenePhase) private var scenePhase
     @State private var showingSettings = false
+    @FocusState private var inputFocused: Bool
 
     private var policy: FormatPolicy { FormatPolicy(rawValue: policyRaw) ?? .auto }
 
@@ -39,6 +40,8 @@ struct ContentView: View {
                     }
                 }
                 .padding()
+                .contentShape(Rectangle())
+                .onTapGesture { inputFocused = false }
             }
             .navigationTitle("X 原图下载")
             .toolbar {
@@ -76,6 +79,7 @@ struct ContentView: View {
                       let comps = URLComponents(url: url, resolvingAgainstBaseURL: false),
                       let raw = comps.queryItems?.first(where: { $0.name == "url" })?.value else { return }
                 let value = raw.removingPercentEncoding ?? raw
+                inputFocused = false
                 vm.input = value
                 Task { await vm.resolve(text: value) }
             }
@@ -95,6 +99,15 @@ struct ContentView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
+                    .focused($inputFocused)
+                    .toolbar {
+                        ToolbarItem(placement: .keyboard) {
+                            HStack {
+                                Spacer()
+                                Button("完成") { inputFocused = false }
+                            }
+                        }
+                    }
                 if vm.input.isEmpty {
                     Text("https://x.com/user/status/1234567890…")
                         .font(.footnote)
@@ -127,6 +140,7 @@ struct ContentView: View {
                 Spacer()
 
                 Button {
+                    inputFocused = false
                     Task { await vm.resolve() }
                 } label: {
                     if vm.isResolving {
@@ -143,6 +157,7 @@ struct ContentView: View {
 
     private func clipboardChip(_ value: String) -> some View {
         Button {
+            inputFocused = false
             vm.input = value
             Task { await vm.resolve(text: value) }
         } label: {
