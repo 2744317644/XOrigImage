@@ -137,6 +137,7 @@ XOrigImage/
 │   ├── project.pbxproj                   两个 target + Embed App Extensions + shared scheme
 │   └── xcshareddata/xcschemes/XOrigImage.xcscheme
 ├── XOrigImage/                           主 App target
+│   ├── Assets.xcassets/                  AppIcon（X 标志，1024×1024）
 │   ├── XOrigImageApp.swift               @main 入口
 │   ├── ContentView.swift                 主界面、输入区、结果区、onOpenURL
 │   ├── Components.swift                  MediaCard / 提示条 / 帮助 / 分享面板
@@ -197,7 +198,7 @@ git push -u origin main
 
 > 想完全从零开始的话，删掉 `.git` 目录再 `git init -b main` 即可，工程本身不依赖 git 历史。
 
-> **构建验证**：仓库已推送到 `https://github.com/2744317644/XOrigImage`，GitHub Actions（`iOS Build`）在 `macos-15-arm64` / Xcode 16.4 上跑通了 `xcodebuild`，主 App 与分享扩展均构建成功（`** BUILD SUCCEEDED **`）。首次构建发现两条 Swift 6 并发警告（下载器进度闭包捕获可变变量），已修复。
+> **构建验证**：仓库已推送到 `https://github.com/2744317644/XOrigImage`，GitHub Actions（`iOS Build`）在 `xcode-27` runner（macOS 27 / Xcode 27.1，Apple Silicon）上跑通 `xcodebuild`，主 App 与分享扩展均构建成功（`** BUILD SUCCEEDED **`）。工程已接入 1024×1024 X 图标，并在 iOS 26+ 使用原生 Liquid Glass（`.glassEffect()` / 玻璃按钮），旧系统回退到 material。此前两条 Swift 6 并发警告已修复。
 
 ### 未签名 Release 包
 
